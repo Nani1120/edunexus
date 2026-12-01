@@ -130,7 +130,8 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
             { id: 'btech', label: 'B.Tech' },
             { id: 'nursing', label: 'Nursing' },
             { id: 'intermediate', label: 'Inter' },
-            { id: 'school', label: 'School' },
+            { id: 'school', label: 'School 1–10' },
+            { id: 'degree', label: 'Colleges & PG' },
           ].map((cat) => (
             <button
               key={cat.id}

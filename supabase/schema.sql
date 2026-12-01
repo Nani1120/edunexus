@@ -10,7 +10,7 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE EXTENSION IF NOT EXISTS "pg_trgm";
 
 -- 1. Custom Types & Enums
-CREATE TYPE education_category AS ENUM ('school', 'intermediate', 'btech', 'nursing');
+CREATE TYPE education_category AS ENUM ('school', 'intermediate', 'btech', 'nursing', 'degree');
 CREATE TYPE user_role AS ENUM ('student', 'content_editor', 'moderator', 'admin');
 CREATE TYPE preferred_language AS ENUM ('en', 'te', 'hi');
 CREATE TYPE material_type AS ENUM (

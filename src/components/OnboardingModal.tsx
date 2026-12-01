@@ -9,7 +9,8 @@ import {
   BookMarked, 
   Stethoscope, 
   Sparkles, 
-  Globe 
+  Globe,
+  Building2
 } from 'lucide-react';
 import { StudentProfile, EducationCategory, PreferredLanguage } from '../types';
 
@@ -24,7 +25,8 @@ const BOARDS_BY_CAT: Record<EducationCategory, string[]> = {
   school: ['CBSE (Central Board)', 'ICSE / CISCE', 'State Board (Telangana / AP / others)', 'International Baccalaureate (IB)', 'Cambridge (IGCSE)'],
   intermediate: ['BIE Telangana (TSBIE)', 'BIE Andhra Pradesh (BIEAP)', 'CBSE Class 11-12', 'ICSE (ISC 11-12)', 'Maharashtra / Karnataka / Other State Boards'],
   btech: ['Jawaharlal Nehru Technological University (JNTU)', 'Osmania University (OU)', 'Anna University', 'Visvesvaraya Technological University (VTU)', 'Autonomous Engineering College', 'IIT / NIT / IIIT'],
-  nursing: ['Indian Nursing Council (INC)', 'KNR University of Health Sciences', 'Dr. NTR University of Health Sciences', 'RGUHS Bangalore', 'AIIMS / State Health University']
+  nursing: ['Indian Nursing Council (INC)', 'KNR University of Health Sciences', 'Dr. NTR University of Health Sciences', 'RGUHS Bangalore', 'AIIMS / State Health University'],
+  degree: ['Osmania University / Andhra University', 'Delhi University / Central Universities', 'SBTET / State Polytechnic Board', 'Pharmacy Council of India (PCI)', 'National Entrance & Competitive Boards']
 };
 
 const STREAMS_BY_CAT: Record<EducationCategory, { branch: string; courses: string[] }[]> = {
@@ -53,6 +55,13 @@ const STREAMS_BY_CAT: Record<EducationCategory, { branch: string; courses: strin
     { branch: 'Auxiliary Nursing & Midwifery (ANM)', courses: ['1st Year', '2nd Year'] },
     { branch: 'Post Basic B.Sc Nursing', courses: ['1st Year', '2nd Year'] },
     { branch: 'M.Sc Nursing (Specialization)', courses: ['1st Year', '2nd Year'] },
+  ],
+  degree: [
+    { branch: 'B.Com / BBA / MBA (Commerce & Management)', courses: ['1st Year', '2nd Year', '3rd Year', 'PG'] },
+    { branch: 'BCA / B.Sc CS / MCA (Computer Apps)', courses: ['1st Year', '2nd Year', '3rd Year', 'PG'] },
+    { branch: 'B.Pharm / D.Pharm (Pharmacy)', courses: ['1st Year', '2nd Year', '3rd Year', '4th Year'] },
+    { branch: 'Polytechnic Diploma (SBTET)', courses: ['1st Year', '2nd Year', '3rd Year'] },
+    { branch: 'Competitive Exams (JEE / NEET / GATE)', courses: ['Target Batch'] },
   ]
 };
 
@@ -60,7 +69,8 @@ const DEFAULT_SUBJECTS_MAP: Record<EducationCategory, string[]> = {
   school: ['Mathematics', 'Science (Physics, Chem, Bio)', 'Social Science', 'English', 'Regional Language'],
   intermediate: ['Mathematics / Biology', 'Physics', 'Chemistry', 'English', 'Sanskrit / Regional'],
   btech: ['Data Structures & Algorithms', 'Operating Systems', 'Database Management Systems', 'Computer Networks', 'Discrete Mathematics'],
-  nursing: ['Anatomy and Physiology', 'Fundamentals of Nursing', 'Pharmacology', 'Medical-Surgical Nursing', 'Community Health Nursing']
+  nursing: ['Anatomy and Physiology', 'Fundamentals of Nursing', 'Pharmacology', 'Medical-Surgical Nursing', 'Community Health Nursing'],
+  degree: ['Financial Accounting & GST', 'Python & Java Full-Stack', 'Pharmaceutics & Medicinal Chemistry', 'Applied Mechanics & Digital Electronics', 'Aptitude & Competitive Prep']
 };
 
 export const OnboardingModal: React.FC<OnboardingModalProps> = ({
@@ -181,6 +191,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                   { id: 'nursing' as EducationCategory, title: 'Nursing Education', desc: 'ANM, GNM, B.Sc & M.Sc Nursing, Clinicals & Care Plans', icon: Stethoscope, color: 'from-rose-500 to-red-600' },
                   { id: 'intermediate' as EducationCategory, title: 'Intermediate (11th & 12th)', desc: 'MPC, BiPC, MEC, CEC with Board & Entrance Prep', icon: BookMarked, color: 'from-amber-500 to-yellow-600' },
                   { id: 'school' as EducationCategory, title: 'School (Classes 1–10)', desc: 'CBSE, ICSE, State Boards with Worksheets & Quizzes', icon: School, color: 'from-emerald-500 to-teal-600' },
+                  { id: 'degree' as EducationCategory, title: 'Degree, Polytechnic & Colleges', desc: 'B.Com, BBA, BCA, B.Sc, B.Pharm, Diploma & PG', icon: Building2, color: 'from-violet-600 to-cyan-600' },
                 ].map((item) => {
                   const Icon = item.icon;
                   const isSelected = category === item.id;

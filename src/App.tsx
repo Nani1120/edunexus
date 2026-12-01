@@ -12,6 +12,9 @@ import { NursingHub } from './components/hubs/NursingHub';
 import { BTechHub } from './components/hubs/BTechHub';
 import { IntermediateHub } from './components/hubs/IntermediateHub';
 import { SchoolHub } from './components/hubs/SchoolHub';
+import { CollegeHub } from './components/hubs/CollegeHub';
+import { GraduationSyllabusView } from './components/views/GraduationSyllabusView';
+import { SplashScreen } from './components/SplashScreen';
 
 import { CategorySwitcherModal } from './components/CategorySwitcherModal';
 import { OnboardingModal } from './components/OnboardingModal';
@@ -52,6 +55,7 @@ export default function App() {
   const [aiChats, setAIChats] = useState<AIMessage[]>(() => storageService.getAIChats());
 
   // App UI State
+  const [showSplash, setShowSplash] = useState<boolean>(true);
   const [activeView, setActiveView] = useState<string>('home');
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     return localStorage.getItem('edunexus_dark_mode') === 'true';
@@ -205,6 +209,9 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
       
+      {/* Pre-Opening Graphic Splash Screen: Developed by K.Nani */}
+      {showSplash && <SplashScreen onEnter={() => setShowSplash(false)} />}
+
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed top-20 right-4 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-950 font-bold text-xs shadow-2xl animate-fadeIn border border-slate-700 dark:border-slate-200">
@@ -222,6 +229,7 @@ export default function App() {
         onOpenPremium={() => setIsPremiumOpen(true)}
         onOpenOnboarding={() => setIsOnboardingOpen(true)}
         onOpenAdmin={() => setActiveView('admin')}
+        onReplayIntro={() => setShowSplash(true)}
         activeView={activeView}
         setActiveView={setActiveView}
       />
@@ -256,7 +264,18 @@ export default function App() {
             downloads={downloads}
             onDownload={handleDownload}
             onOpenReport={(mat) => setMaterialToReport(mat)}
+            onOpenGraduationVault={() => setActiveView('graduation-syllabus')}
             currentCategory={profile.category}
+          />
+        )}
+
+        {activeView === 'graduation-syllabus' && (
+          <GraduationSyllabusView
+            materials={materials}
+            subjects={subjects}
+            onOpenMaterial={handleOpenMaterial}
+            onAskAIAboutTopic={handleAskAIAboutTopic}
+            onDownloadRecord={handleDownload}
           />
         )}
 
@@ -354,6 +373,15 @@ export default function App() {
           />
         )}
 
+        {activeView === 'hub-degree' && (
+          <CollegeHub
+            materials={materials}
+            subjects={subjects}
+            onOpenMaterial={handleOpenMaterial}
+            onAskAIAboutTopic={handleAskAIAboutTopic}
+          />
+        )}
+
         {/* Staff & Admin Console */}
         {activeView === 'admin' && (
           <AdminPortal
@@ -377,6 +405,17 @@ export default function App() {
             onBackToApp={() => setActiveView('home')}
           />
         )}
+
+        {/* Footer Developer Credit */}
+        <footer className="mt-8 pb-20 pt-4 border-t border-slate-200/70 dark:border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+          <span>EduNexus • All-in-One Education Super App (Schools, Inter, B.Tech, Nursing &amp; Colleges)</span>
+          <button
+            onClick={() => setShowSplash(true)}
+            className="font-bold bg-gradient-to-r from-brand-600 to-brand-accent bg-clip-text text-transparent hover:underline"
+          >
+            Developed by K.Nani ✨
+          </button>
+        </footer>
       </main>
 
       {/* 5-Item Mobile Bottom Navigation */}
@@ -400,6 +439,7 @@ export default function App() {
           else if (cat === 'btech') setActiveView('hub-btech');
           else if (cat === 'intermediate') setActiveView('hub-inter');
           else if (cat === 'school') setActiveView('hub-school');
+          else if (cat === 'degree') setActiveView('hub-degree');
         }}
       />
 

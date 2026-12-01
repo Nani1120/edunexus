@@ -1,4 +1,4 @@
-export type EducationCategory = 'school' | 'intermediate' | 'btech' | 'nursing';
+export type EducationCategory = 'school' | 'intermediate' | 'btech' | 'nursing' | 'degree';
 
 export type UserRole = 'student' | 'content_editor' | 'moderator' | 'admin';
 
@@ -33,8 +33,8 @@ export interface StudentProfile {
   category: EducationCategory;
   boardOrUniversity: string;
   courseOrClass: string; // e.g. "Class 10", "2nd Year", "B.Tech 3rd Year", "B.Sc Nursing"
-  branchOrStream?: string; // e.g. "CSE", "MPC", "BiPC", "GNM"
-  semester?: number; // 1-8 for B.Tech / Nursing
+  branchOrStream?: string; // e.g. "CSE", "MPC", "BiPC", "GNM", "B.Com"
+  semester?: number; // 1-8 for B.Tech / Nursing / Degree
   selectedSubjects: string[];
   preferredLanguage: PreferredLanguage;
   dailyGoalMinutes: number;

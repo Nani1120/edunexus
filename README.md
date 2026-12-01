@@ -1,16 +1,25 @@
 # EduNexus — All-in-One Education Super App
 
 > **Tagline:** Everything you need to learn. All in one place.
+> **Developed by K.Nani**
 
 EduNexus is an enterprise-grade, mobile-first unified academic learning ecosystem built for Indian students across:
-1. **School Education (Classes 1–10):** CBSE, ICSE, and State Boards with age-appropriate visual explanations, interactive worksheets, and child-safe AI.
+1. **School Education (Classes 1–10):** CBSE, ICSE, and State Boards with age-appropriate visual explanations, interactive worksheets, primary/middle/secondary PDFs, and child-safe AI.
 2. **Intermediate (1st & 2nd Year):** MPC, BiPC, MEC, CEC with master formula sheets, named organic reaction mechanisms, math problem solutions, and EAMCET / JEE / NEET foundation.
 3. **B.Tech Engineering (Semesters 1–8):** CSE, IT, ECE, EEE, Mechanical, Civil, AI & Data Science with unit-wise lecture notes, solved PYQs, lab manuals, coding interview tutorials, and viva questions.
-4. **Nursing Education:** ANM, GNM, B.Sc Nursing, Post Basic B.Sc, M.Sc Nursing with NANDA-I Care Plans, Emergency Drug Formularies, Clinical Case Studies, and institutional safety disclaimers.
+4. **Nursing Education:** ANM, GNM, B.Sc Nursing, Post Basic B.Sc, M.Sc Nursing with NANDA-I Care Plans, Emergency Drug Formularies, Clinical Case Studies, OBG/Pediatrics, and institutional safety disclaimers.
+5. **Degree, Polytechnic, Pharmacy & PG Colleges:** B.Com, BBA, BCA, B.Sc, B.Pharm, D.Pharm, Polytechnic Diploma (SBTET), MBA, MCA, and Competitive Exams (JEE, NEET, GATE, Aptitude).
 
 ---
 
 ## 🌟 Key Features
+
+### 0. Animated Graphic Launch Intro ("Developed by K.Nani")
+- Interactive constellation & aurora canvas splash screen with 3D-inspired orbital crest, shimmering developer signature plaque (**Developed by K.Nani**), and instant launch / replay support.
+
+### 1. Real Multi-Page PDF Engine & All-Courses PDF Vault
+- **Client-Side Real PDF Generation (`jsPDF`):** Generate and download real multi-page `.pdf` notes for every course, school class, intermediate stream, engineering branch, nursing subject, and college degree.
+- **Inline Real PDF Preview:** Toggle between clean **Notes View** and live embedded **PDF View** directly inside the Document Viewer modal.
 
 ### 1. Unified Dynamic Hubs
 - **Nursing Hub:** ANM, GNM, B.Sc & M.Sc Nursing with Anatomy & Physiology, Fundamentals, Pharmacology, Medical-Surgical Nursing, Community Health, and Clinical Care Plans.

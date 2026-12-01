@@ -21,14 +21,31 @@ import {
   MOCK_EXAM_SCHEDULES,
   MOCK_USER_REPORTS
 } from '../data/mockData';
+import {
+  EXPANDED_SUBJECTS,
+  EXPANDED_MATERIALS,
+  EXPANDED_MCQS
+} from '../data/catalogExpansion';
+import {
+  BTECH_GRAD_SUBJECTS,
+  BTECH_FULL_SYLLABUS_MATERIALS
+} from '../data/graduation/btechFullSyllabus';
+import {
+  NURSING_GRAD_SUBJECTS,
+  NURSING_FULL_SYLLABUS_MATERIALS
+} from '../data/graduation/nursingFullSyllabus';
+import {
+  DEGREE_GRAD_SUBJECTS,
+  DEGREE_FULL_SYLLABUS_MATERIALS
+} from '../data/graduation/degreeFullSyllabus';
 
 const STORAGE_KEYS = {
   PROFILE: 'edunexus_profile_v1',
-  SUBJECTS: 'edunexus_subjects_v1',
-  MATERIALS: 'edunexus_materials_v1',
+  SUBJECTS: 'edunexus_subjects_v3',
+  MATERIALS: 'edunexus_materials_v3',
   BOOKMARKS: 'edunexus_bookmarks_v1',
   DOWNLOADS: 'edunexus_downloads_v1',
-  MCQS: 'edunexus_mcqs_v1',
+  MCQS: 'edunexus_mcqs_v2',
   ATTEMPTS: 'edunexus_attempts_v1',
   FLASHCARDS: 'edunexus_flashcards_v1',
   TASKS: 'edunexus_tasks_v1',
@@ -38,6 +55,22 @@ const STORAGE_KEYS = {
   THEME: 'edunexus_theme_v1',
   SUPABASE_CONFIG: 'edunexus_supabase_cfg_v1'
 };
+
+const ALL_DEFAULT_SUBJECTS: Subject[] = [
+  ...MOCK_SUBJECTS,
+  ...EXPANDED_SUBJECTS,
+  ...BTECH_GRAD_SUBJECTS,
+  ...NURSING_GRAD_SUBJECTS,
+  ...DEGREE_GRAD_SUBJECTS
+];
+const ALL_DEFAULT_MATERIALS: StudyMaterial[] = [
+  ...BTECH_FULL_SYLLABUS_MATERIALS,
+  ...NURSING_FULL_SYLLABUS_MATERIALS,
+  ...DEGREE_FULL_SYLLABUS_MATERIALS,
+  ...MOCK_MATERIALS,
+  ...EXPANDED_MATERIALS
+];
+const ALL_DEFAULT_MCQS: MCQQuestion[] = [...MOCK_MCQS, ...EXPANDED_MCQS];
 
 class StorageService {
   private get<T>(key: string, defaultValue: T): T {
@@ -71,7 +104,6 @@ class StorageService {
 
   // Quick category switch helper that also updates the profile's primary course & subjects
   switchCategory(category: EducationCategory): StudentProfile {
-    const profile = this.getProfile();
     let courseOrClass = 'B.Tech 3rd Year';
     let branchOrStream = 'CSE';
     let boardOrUniversity = 'State Technical University';
@@ -92,6 +124,11 @@ class StorageService {
       branchOrStream = 'General';
       boardOrUniversity = 'CBSE';
       semester = undefined;
+    } else if (category === 'degree') {
+      courseOrClass = 'B.Com / BCA / B.Pharm / Diploma';
+      branchOrStream = 'Colleges & Competitive';
+      boardOrUniversity = 'Central / State Universities & SBTET';
+      semester = 3;
     }
 
     const relevantSubjects = this.getSubjects().filter(s => s.category === category);
@@ -109,7 +146,7 @@ class StorageService {
 
   // --- Subjects ---
   getSubjects(): Subject[] {
-    return this.get<Subject[]>(STORAGE_KEYS.SUBJECTS, MOCK_SUBJECTS);
+    return this.get<Subject[]>(STORAGE_KEYS.SUBJECTS, ALL_DEFAULT_SUBJECTS);
   }
 
   addSubject(subject: Subject): void {
@@ -120,7 +157,7 @@ class StorageService {
 
   // --- Materials ---
   getMaterials(): StudyMaterial[] {
-    return this.get<StudyMaterial[]>(STORAGE_KEYS.MATERIALS, MOCK_MATERIALS);
+    return this.get<StudyMaterial[]>(STORAGE_KEYS.MATERIALS, ALL_DEFAULT_MATERIALS);
   }
 
   addMaterial(material: StudyMaterial): void {
@@ -180,7 +217,6 @@ class StorageService {
       downloads.push(materialId);
       this.set(STORAGE_KEYS.DOWNLOADS, downloads);
     }
-    // update download count in material
     const materials = this.getMaterials().map(m => {
       if (m.id === materialId) {
         return { ...m, downloadsCount: m.downloadsCount + 1 };
@@ -197,7 +233,7 @@ class StorageService {
 
   // --- MCQs & Quizzes ---
   getMCQs(): MCQQuestion[] {
-    return this.get<MCQQuestion[]>(STORAGE_KEYS.MCQS, MOCK_MCQS);
+    return this.get<MCQQuestion[]>(STORAGE_KEYS.MCQS, ALL_DEFAULT_MCQS);
   }
 
   addMCQ(question: MCQQuestion): void {
@@ -228,7 +264,6 @@ class StorageService {
     attempts.unshift(attempt);
     this.set(STORAGE_KEYS.ATTEMPTS, attempts);
 
-    // Update student streak & minutes studied
     const profile = this.getProfile();
     const addedMinutes = Math.max(5, Math.ceil(attempt.timeSpentSeconds / 60));
     this.updateProfile({

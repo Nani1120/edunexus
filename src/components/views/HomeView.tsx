@@ -19,7 +19,9 @@ import {
   GraduationCap,
   Stethoscope,
   School,
-  BookMarked
+  BookMarked,
+  Building2,
+  FileDown
 } from 'lucide-react';
 import { StudentProfile, StudyMaterial, Subject, MCQQuestion, ExamSchedule } from '../../types';
 
@@ -100,18 +102,33 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
 
         {/* Global Search Bar (Mobile/Tablet prominent) */}
-        <div className="w-full md:max-w-md">
+        <div className="w-full md:max-w-md flex flex-col sm:flex-row gap-2">
           <button
             onClick={onOpenSearch}
-            className="w-full flex items-center justify-between px-4 py-3 text-xs sm:text-sm text-slate-400 dark:text-slate-500 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 shadow-sm transition-all"
+            className="flex-1 flex items-center justify-between px-4 py-3 text-xs sm:text-sm text-slate-400 dark:text-slate-500 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 shadow-sm transition-all"
           >
             <div className="flex items-center gap-2.5">
               <Search className="w-4 h-4 text-brand-500" />
-              <span>Search notes, subjects, PDFs, papers...</span>
+              <span className="truncate">Search PDFs, courses, schools...</span>
             </div>
             <kbd className="px-2 py-0.5 text-[10px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-500 rounded border border-slate-200 dark:border-slate-700">
               Search
             </kbd>
+          </button>
+          <button
+            onClick={() => onNavigateToView('graduation-syllabus')}
+            className="px-4 py-3 rounded-2xl bg-gradient-to-r from-brand-600 to-brand-accent hover:opacity-95 text-white text-xs font-bold shadow-sm flex items-center justify-center gap-1.5 shrink-0 transition-all hover:scale-[1.02]"
+            title="Full Syllabus Notes for Every Graduation Degree"
+          >
+            <GraduationCap className="w-4 h-4" />
+            <span>Graduation Syllabi</span>
+          </button>
+          <button
+            onClick={() => onNavigateToView('materials')}
+            className="px-4 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold shadow-sm flex items-center justify-center gap-1.5 shrink-0 transition-all hover:scale-[1.02]"
+          >
+            <FileDown className="w-4 h-4" />
+            <span>All PDFs</span>
           </button>
         </div>
       </div>
@@ -271,12 +288,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <span className="text-xs text-slate-400">Instant Switch</span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {[
             { id: 'btech', name: 'B.Tech Hub', sub: '8 Branches • Sem 1–8', icon: GraduationCap, color: 'from-blue-600 to-indigo-600' },
             { id: 'nursing', name: 'Nursing Hub', sub: 'ANM, GNM, B.Sc & M.Sc', icon: Stethoscope, color: 'from-rose-500 to-red-600' },
             { id: 'intermediate', name: 'Inter Hub', sub: 'MPC, BiPC, MEC, CEC', icon: BookMarked, color: 'from-amber-500 to-yellow-600' },
             { id: 'school', name: 'School Hub', sub: 'Classes 1 to 10', icon: School, color: 'from-emerald-500 to-teal-600' },
+            { id: 'degree', name: 'Colleges & PG', sub: 'B.Com, BCA, Pharm, Poly', icon: Building2, color: 'from-violet-600 to-cyan-600' },
           ].map((hub) => {
             const Icon = hub.icon;
             const isCurrent = profile.category === hub.id;
@@ -284,7 +302,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
             return (
               <div
                 key={hub.id}
-                onClick={() => onSwitchCategory(hub.id)}
+                onClick={() => {
+                  onSwitchCategory(hub.id);
+                  if (hub.id === 'btech') onNavigateToView('hub-btech');
+                  else if (hub.id === 'nursing') onNavigateToView('hub-nursing');
+                  else if (hub.id === 'intermediate') onNavigateToView('hub-inter');
+                  else if (hub.id === 'school') onNavigateToView('hub-school');
+                  else if (hub.id === 'degree') onNavigateToView('hub-degree');
+                }}
                 className={`p-3.5 rounded-2xl border cursor-pointer transition-all hover:scale-105 shadow-xs ${
                   isCurrent 
                     ? 'border-brand-500 bg-brand-50/50 dark:bg-brand-950/40 ring-2 ring-brand-500/20'

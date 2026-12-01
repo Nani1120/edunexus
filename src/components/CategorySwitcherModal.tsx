@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, GraduationCap, School, BookMarked, Stethoscope, Check, ArrowRight } from 'lucide-react';
+import { X, GraduationCap, School, BookMarked, Stethoscope, Check, ArrowRight, Building2 } from 'lucide-react';
 import { EducationCategory } from '../types';
 
 interface CategorySwitcherModalProps {
@@ -49,6 +49,16 @@ const CATEGORIES = [
     badge: 'Clinical & Hospital Practice',
     color: 'from-rose-500 to-red-600',
     border: 'border-rose-200 dark:border-rose-800'
+  },
+  {
+    id: 'degree' as EducationCategory,
+    title: 'Degree, Polytechnic & PG Colleges',
+    subtitle: 'B.Com, BBA, BCA, B.Sc, B.Pharm, Diploma, MBA & Competitive',
+    description: 'All college PDF notes: Commerce, Computer Applications, Pharmacy, Polytechnic SBTET, plus JEE, NEET, GATE & Placements.',
+    icon: Building2,
+    badge: 'All Colleges & Entrances',
+    color: 'from-violet-600 to-cyan-600',
+    border: 'border-violet-200 dark:border-violet-800'
   }
 ];
 

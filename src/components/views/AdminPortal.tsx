@@ -331,6 +331,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
                 <option value="nursing">Nursing Education</option>
                 <option value="intermediate">Intermediate (11-12)</option>
                 <option value="school">School (Classes 1-10)</option>
+                <option value="degree">Degree, Polytechnic &amp; Colleges</option>
               </select>
             </div>
           </div>

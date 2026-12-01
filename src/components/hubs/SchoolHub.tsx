@@ -12,9 +12,11 @@ import {
   Lightbulb, 
   HelpCircle,
   FileCheck2,
-  CheckCircle2
+  CheckCircle2,
+  FileDown
 } from 'lucide-react';
 import { StudyMaterial, Subject } from '../../types';
+import { downloadMaterialPDF, downloadCompiledCoursePDF } from '../../services/pdfGenerator';
 
 interface SchoolHubProps {
   materials: StudyMaterial[];
@@ -187,9 +189,18 @@ export const SchoolHub: React.FC<SchoolHubProps> = ({
 
       {/* Materials List */}
       <div>
-        <h3 className="text-base font-bold text-slate-900 dark:text-white mb-3">
-          Illustrated Notes & Chapter Worksheets
-        </h3>
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <h3 className="text-base font-bold text-slate-900 dark:text-white">
+            Illustrated Notes &amp; Chapter Worksheets PDF ({schoolMaterials.length})
+          </h3>
+          <button
+            onClick={() => downloadCompiledCoursePDF(`School_${selectedClass}_${selectedBoard}`, schoolMaterials)}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-all"
+          >
+            <FileDown className="w-3.5 h-3.5" />
+            <span>Download All School PDFs</span>
+          </button>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {schoolMaterials.map((mat) => (
@@ -203,9 +214,19 @@ export const SchoolHub: React.FC<SchoolHubProps> = ({
                   <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900">
                     {mat.materialType.replace('_', ' ')}
                   </span>
-                  <span className="text-xs text-slate-400">
-                    {mat.readTimeMinutes} min read
-                  </span>
+                  <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                    <span className="text-xs text-slate-400">
+                      {mat.readTimeMinutes}m
+                    </span>
+                    <button
+                      onClick={() => downloadMaterialPDF(mat)}
+                      className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 text-[11px] font-bold"
+                      title="Download PDF"
+                    >
+                      <FileDown className="w-3.5 h-3.5" />
+                      <span>PDF</span>
+                    </button>
+                  </div>
                 </div>
                 <h4 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white group-hover:text-emerald-600 transition-colors">
                   {mat.title}

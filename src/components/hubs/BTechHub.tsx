@@ -11,9 +11,11 @@ import {
   Copy, 
   Check, 
   Search, 
-  Layers 
+  Layers,
+  FileDown
 } from 'lucide-react';
 import { StudyMaterial, Subject } from '../../types';
+import { downloadMaterialPDF, downloadCompiledCoursePDF } from '../../services/pdfGenerator';
 
 interface BTechHubProps {
   materials: StudyMaterial[];
@@ -304,9 +306,18 @@ export const BTechHub: React.FC<BTechHubProps> = ({
 
           {/* Engineering Materials Grid */}
           <div>
-            <h3 className="text-base font-bold text-slate-900 dark:text-white mb-3">
-              Semester Study Materials, PYQs & Manuals
-            </h3>
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                Full-Syllabus Units, PYQs &amp; Manuals PDF ({btechMaterials.length})
+              </h3>
+              <button
+                onClick={() => downloadCompiledCoursePDF(`BTech_${selectedBranch}_Sem${selectedSemester}`, btechMaterials)}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition-all"
+              >
+                <FileDown className="w-3.5 h-3.5" />
+                <span>Download Full B.Tech PDF Pack</span>
+              </button>
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {btechMaterials.map((mat) => (
@@ -320,9 +331,19 @@ export const BTechHub: React.FC<BTechHubProps> = ({
                       <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900">
                         {mat.materialType.replace('_', ' ')}
                       </span>
-                      <span className="text-xs text-slate-400">
-                        {mat.readTimeMinutes} min read
-                      </span>
+                      <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                        <span className="text-xs text-slate-400">
+                          {mat.readTimeMinutes}m
+                        </span>
+                        <button
+                          onClick={() => downloadMaterialPDF(mat)}
+                          className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 text-[11px] font-bold"
+                          title="Download PDF"
+                        >
+                          <FileDown className="w-3.5 h-3.5" />
+                          <span>PDF</span>
+                        </button>
+                      </div>
                     </div>
                     <h4 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors">
                       {mat.title}

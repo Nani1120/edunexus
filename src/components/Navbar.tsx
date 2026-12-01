@@ -22,6 +22,7 @@ interface NavbarProps {
   onOpenPremium: () => void;
   onOpenOnboarding: () => void;
   onOpenAdmin: () => void;
+  onReplayIntro?: () => void;
   activeView: string;
   setActiveView: (view: string) => void;
 }
@@ -31,6 +32,7 @@ const CATEGORY_LABELS: Record<EducationCategory, { label: string; badge: string;
   intermediate: { label: 'Intermediate', badge: '11th & 12th', color: 'bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border-amber-300 dark:border-amber-700' },
   btech: { label: 'B.Tech Engineering', badge: 'B.Tech', color: 'bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300 border-blue-300 dark:border-blue-700' },
   nursing: { label: 'Nursing Hub', badge: 'Nursing', color: 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300 border-rose-300 dark:border-rose-700' },
+  degree: { label: 'Degree & Colleges', badge: 'Colleges & PG', color: 'bg-violet-100 text-violet-800 dark:bg-violet-950/80 dark:text-violet-300 border-violet-300 dark:border-violet-700' },
 };
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -42,6 +44,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenPremium,
   onOpenOnboarding,
   onOpenAdmin,
+  onReplayIntro,
   activeView,
   setActiveView
 }) => {
@@ -72,7 +75,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </span>
                 </div>
                 <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium leading-none">
-                  Everything you need to learn.
+                  Developed by <span className="font-bold text-brand-600 dark:text-brand-400">K.Nani</span>
                 </p>
               </div>
             </button>
@@ -156,6 +159,17 @@ export const Navbar: React.FC<NavbarProps> = ({
               <ShieldCheck className="w-3.5 h-3.5 text-brand-500" />
               <span>Admin</span>
             </button>
+
+            {onReplayIntro && (
+              <button
+                onClick={onReplayIntro}
+                className="hidden xl:flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-indigo-50 to-violet-50 dark:from-indigo-950/70 dark:to-violet-950/70 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800 hover:scale-105 transition-all"
+                title="View Developed by K.Nani Intro Graphics"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                <span>Intro</span>
+              </button>
+            )}
 
             {/* Academic Profile Quick Switcher / Avatar */}
             <button

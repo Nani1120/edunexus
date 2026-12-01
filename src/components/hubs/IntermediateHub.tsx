@@ -9,9 +9,11 @@ import {
   CheckCircle2, 
   BookOpen, 
   ArrowRight,
-  Target
+  Target,
+  FileDown
 } from 'lucide-react';
 import { StudyMaterial, Subject } from '../../types';
+import { downloadMaterialPDF, downloadCompiledCoursePDF } from '../../services/pdfGenerator';
 
 interface IntermediateHubProps {
   materials: StudyMaterial[];
@@ -159,9 +161,18 @@ export const IntermediateHub: React.FC<IntermediateHubProps> = ({
 
       {/* Materials List */}
       <div>
-        <h3 className="text-base font-bold text-slate-900 dark:text-white mb-3">
-          High-Yield Formula Booklets & Reaction Summaries
-        </h3>
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <h3 className="text-base font-bold text-slate-900 dark:text-white">
+            High-Yield Formula Booklets &amp; Reaction Summaries PDF ({interMaterials.length})
+          </h3>
+          <button
+            onClick={() => downloadCompiledCoursePDF(`Intermediate_${selectedStream}_${selectedYear}`, interMaterials)}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs transition-all"
+          >
+            <FileDown className="w-3.5 h-3.5" />
+            <span>Download All Inter PDFs</span>
+          </button>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {interMaterials.map((mat) => (
@@ -175,9 +186,19 @@ export const IntermediateHub: React.FC<IntermediateHubProps> = ({
                   <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-900">
                     {mat.materialType.replace('_', ' ')}
                   </span>
-                  <span className="text-xs text-slate-400">
-                    {mat.readTimeMinutes} min read
-                  </span>
+                  <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                    <span className="text-xs text-slate-400">
+                      {mat.readTimeMinutes}m
+                    </span>
+                    <button
+                      onClick={() => downloadMaterialPDF(mat)}
+                      className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 text-[11px] font-bold"
+                      title="Download PDF"
+                    >
+                      <FileDown className="w-3.5 h-3.5" />
+                      <span>PDF</span>
+                    </button>
+                  </div>
                 </div>
                 <h4 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white group-hover:text-amber-600 transition-colors">
                   {mat.title}

@@ -12,9 +12,11 @@ import {
   Bookmark, 
   Sparkles,
   Search,
-  Filter
+  Filter,
+  FileDown
 } from 'lucide-react';
 import { StudyMaterial, Subject } from '../../types';
+import { downloadMaterialPDF, downloadCompiledCoursePDF } from '../../services/pdfGenerator';
 
 interface NursingHubProps {
   materials: StudyMaterial[];
@@ -179,6 +181,18 @@ export const NursingHub: React.FC<NursingHubProps> = ({
       </div>
 
       {/* Materials List */}
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="text-base font-bold text-slate-900 dark:text-white">
+          Nursing Notes, Care Plans &amp; Drug Studies PDF ({filteredMaterials.length})
+        </h3>
+        <button
+          onClick={() => downloadCompiledCoursePDF(`Nursing_${selectedCourse}`, filteredMaterials)}
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition-all"
+        >
+          <FileDown className="w-3.5 h-3.5" />
+          <span>Download All Nursing PDFs</span>
+        </button>
+      </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {filteredMaterials.map((mat) => (
           <div
@@ -191,9 +205,19 @@ export const NursingHub: React.FC<NursingHubProps> = ({
                 <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-50 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900">
                   {mat.materialType.replace('_', ' ')}
                 </span>
-                <span className="text-xs text-slate-400">
-                  {mat.readTimeMinutes} min read
-                </span>
+                <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                  <span className="text-xs text-slate-400">
+                    {mat.readTimeMinutes}m
+                  </span>
+                  <button
+                    onClick={() => downloadMaterialPDF(mat)}
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 text-[11px] font-bold"
+                    title="Download PDF"
+                  >
+                    <FileDown className="w-3.5 h-3.5" />
+                    <span>PDF</span>
+                  </button>
+                </div>
               </div>
               <h4 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white group-hover:text-rose-600 transition-colors">
                 {mat.title}

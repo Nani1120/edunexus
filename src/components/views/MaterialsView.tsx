@@ -2,19 +2,14 @@ import React, { useState, useMemo } from 'react';
 import { 
   BookOpen, 
   Search, 
-  Filter, 
   Bookmark, 
   Download, 
   CheckCircle2, 
   Clock, 
-  Share2, 
-  AlertCircle, 
-  Sparkles, 
-  ChevronDown,
-  Layers,
-  GraduationCap
+  FileDown
 } from 'lucide-react';
-import { StudyMaterial, Subject, EducationCategory, MaterialType, PreferredLanguage } from '../../types';
+import { StudyMaterial, Subject, EducationCategory } from '../../types';
+import { downloadMaterialPDF } from '../../services/pdfGenerator';
 
 interface MaterialsViewProps {
   materials: StudyMaterial[];
@@ -25,6 +20,7 @@ interface MaterialsViewProps {
   downloads: string[];
   onDownload: (id: string) => void;
   onOpenReport: (material: StudyMaterial) => void;
+  onOpenGraduationVault?: () => void;
   currentCategory: EducationCategory;
 }
 
@@ -37,10 +33,11 @@ export const MaterialsView: React.FC<MaterialsViewProps> = ({
   downloads,
   onDownload,
   onOpenReport,
+  onOpenGraduationVault,
   currentCategory
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCat, setSelectedCat] = useState<string>(currentCategory);
+  const [selectedCat, setSelectedCat] = useState<string>('all');
   const [selectedSubject, setSelectedSubject] = useState<string>('all');
   const [selectedType, setSelectedType] = useState<string>('all');
   const [selectedLang, setSelectedLang] = useState<string>('all');
@@ -78,14 +75,22 @@ export const MaterialsView: React.FC<MaterialsViewProps> = ({
         <div>
           <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
             <BookOpen className="w-7 h-7 text-brand-600" />
-            <span>Academic Library</span>
+            <span>All-Courses PDF Notes Vault</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Searchable repository of accredited lecture notes, solved PYQs, formula books & lab manuals.
+            Browse &amp; download real PDF notes across all Schools (1–10), Intermediate, B.Tech, Nursing, Degree, Polytechnic &amp; Colleges.
           </p>
         </div>
 
         <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+          {onOpenGraduationVault && (
+            <button
+              onClick={onOpenGraduationVault}
+              className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-brand-600 to-brand-accent text-white font-bold shadow-sm hover:scale-105 transition-all"
+            >
+              🎓 Graduation Full-Syllabus Vault
+            </button>
+          )}
           <span className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
             <strong>{filteredMaterials.length}</strong> items found
           </span>
@@ -122,11 +127,12 @@ export const MaterialsView: React.FC<MaterialsViewProps> = ({
               }}
               className="w-full p-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-semibold text-slate-800 dark:text-slate-200 focus:outline-none"
             >
-              <option value="all">All Levels</option>
-              <option value="btech">B.Tech Engineering</option>
-              <option value="nursing">Nursing Education</option>
-              <option value="intermediate">Intermediate (11-12)</option>
-              <option value="school">School (Classes 1-10)</option>
+              <option value="all">All Courses &amp; Colleges</option>
+              <option value="school">School (Classes 1–10)</option>
+              <option value="intermediate">Intermediate (1st &amp; 2nd Yr)</option>
+              <option value="btech">B.Tech Engineering (All Branches)</option>
+              <option value="nursing">Nursing (ANM/GNM/B.Sc/M.Sc)</option>
+              <option value="degree">Degree, Polytechnic &amp; Colleges</option>
             </select>
           </div>
 
@@ -274,16 +280,32 @@ export const MaterialsView: React.FC<MaterialsViewProps> = ({
                 <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-400">
                   <div className="flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" />
-                    <span>{mat.readTimeMinutes} mins</span>
+                    <span>{mat.readTimeMinutes}m</span>
                     {mat.verificationStatus === 'verified' && (
-                      <span className="flex items-center gap-0.5 text-emerald-600 font-semibold ml-2 text-[11px]">
+                      <span className="flex items-center gap-0.5 text-emerald-600 font-semibold ml-1 text-[11px]">
                         <CheckCircle2 className="w-3 h-3" /> Verified
                       </span>
                     )}
                   </div>
-                  <span className="font-bold text-brand-600 dark:text-brand-400 group-hover:translate-x-0.5 transition-transform">
-                    Read Document →
-                  </span>
+                  <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                    <button
+                      onClick={() => {
+                        downloadMaterialPDF(mat);
+                        onDownload(mat.id);
+                      }}
+                      className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 font-bold text-[11px] transition-colors"
+                      title="Download Real PDF"
+                    >
+                      <FileDown className="w-3.5 h-3.5" />
+                      <span>PDF</span>
+                    </button>
+                    <button
+                      onClick={() => onOpenMaterial(mat)}
+                      className="font-bold text-brand-600 dark:text-brand-400 hover:underline"
+                    >
+                      Open →
+                    </button>
+                  </div>
                 </div>
               </div>
             );
